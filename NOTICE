@@ -1,0 +1,16 @@
+VietDict is made of separately licensed parts.
+
+1. Source code (scripts/, *.sh, installer/, supplement/, .github/) is licensed
+   under the MIT License (see LICENSE).
+
+2. The dictionary data in VietDict Anh-Việt and VietDict Việt-Anh (src/ and
+   anything built from it) comes from VIETTIEN Dictionary for Mac by
+   Nguyễn Việt Khoa and remains under the GNU licence it was published with.
+   See http://nguyenvietkhoa.edu.vn
+
+3. VietDict Bổ sung and data/vietdict_extra.tsv are licensed under the
+   Creative Commons Attribution-ShareAlike 4.0 International licence
+   (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+   Parts of VietDict Bổ sung come from Wiktionary (via kaikki.org /
+   wiktextract), also under CC BY-SA 4.0.
+

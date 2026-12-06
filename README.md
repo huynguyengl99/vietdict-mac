@@ -90,4 +90,4 @@ wiktextract), giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/b
 ## Giấy phép
 
 Code (script, bộ cài) theo giấy phép MIT. Dữ liệu hai từ điển chính giữ giấy phép GNU của VIETTIEN; VietDict Bổ sung
-và `data/vietdict_extra.tsv` theo CC BY-SA 4.0. Chi tiết trong [LICENSE](LICENSE).
+và `data/vietdict_extra.tsv` theo CC BY-SA 4.0. Chi tiết trong [LICENSE](LICENSE) và [NOTICE](NOTICE).
