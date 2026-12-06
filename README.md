@@ -24,17 +24,27 @@ Mấy chỗ tra cứu mình đã sửa cho đỡ khó chịu:
 
 ## Cài đặt
 
-1. Tải [VietDict.dmg](https://github.com/huynguyengl99/vietdict-mac/releases/latest/download/VietDict.dmg) rồi mở ra.
-2. Nhấp đúp VietDict.pkg và làm theo hướng dẫn. Bản này cài cho mọi tài khoản trên máy. Nếu không muốn nhập
-   mật khẩu quản trị, nhấp đúp Install.command, nó chỉ cài cho tài khoản của bạn.
-3. Mở app Từ điển, vào Cài đặt (⌘,), tích chọn VietDict Anh-Việt, VietDict Việt-Anh và VietDict Bổ sung.
-   Kéo chúng lên đầu danh sách nếu muốn kết quả tiếng Việt hiện trước.
+1. Tải [VietDict.dmg](https://github.com/huynguyengl99/vietdict-mac/releases/latest/download/VietDict.dmg) và mở ra.
+2. Nhấp đúp **VietDict.pkg**, làm theo hướng dẫn.
+3. Mở app **Từ điển** → **Cài đặt** (⌘,) → tích chọn ba từ điển VietDict.
 
-Lần đầu mở, macOS sẽ báo không xác minh được nhà phát triển, vì bộ cài chưa ký bằng tài khoản Apple Developer
-(loại trả phí). Bấm Xong, vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật, bấm Vẫn mở, rồi mở lại bộ cài.
-Trong bộ cài chỉ có dữ liệu từ điển, không có app hay chương trình nào chạy ngầm.
+Xong. Kéo VietDict lên đầu danh sách nếu muốn kết quả tiếng Việt hiện trước.
 
-Nếu máy bạn đang có từ điển VIETTIEN cũ, nhớ bỏ tích chúng đi, không thì mỗi từ sẽ hiện hai lần.
+> **Không muốn nhập mật khẩu quản trị?** Ở bước 2, nhấp đúp **Install.command** thay cho VietDict.pkg.
+> Cách này chỉ cài cho tài khoản của bạn.
+
+### macOS chặn bộ cài?
+
+Bộ cài chưa được ký bằng tài khoản Apple Developer trả phí, nên lần đầu macOS sẽ cảnh báo. Trong đó chỉ có dữ liệu
+từ điển, không có app hay chương trình chạy ngầm.
+
+1. Bấm **Xong** (đừng bấm Chuyển vào Thùng rác).
+2. Vào **Cài đặt hệ thống** → **Quyền riêng tư & Bảo mật**, kéo xuống dưới, bấm **Vẫn mở**.
+3. Mở lại bộ cài.
+
+### Đang dùng VIETTIEN cũ?
+
+Bỏ tích VIETTIEN trong Cài đặt của app Từ điển, không thì mỗi từ sẽ hiện hai lần.
 
 ## Góp sức
 
@@ -76,3 +86,8 @@ tiếp tục duy trì và cải tiến cho máy Mac đời mới.
 Phần lớn VietDict Bổ sung lấy từ Wiktionary tiếng Việt và tiếng Anh (qua [kaikki.org](https://kaikki.org) /
 wiktextract), giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Các mục trong
 `data/vietdict_extra.tsv` do VietDict biên soạn với sự hỗ trợ của AI, và cộng đồng góp ý thêm.
+
+## Giấy phép
+
+Code (script, bộ cài) theo giấy phép MIT. Dữ liệu hai từ điển chính giữ giấy phép GNU của VIETTIEN; VietDict Bổ sung
+và `data/vietdict_extra.tsv` theo CC BY-SA 4.0. Chi tiết trong [LICENSE](LICENSE).
