@@ -1,4 +1,4 @@
-"""Remove <script> elements, then repair malformed entries in dictionary source XML (unclosed <font>, stray tags...) so the
+"""Remove <script> elements, repair malformed entries and drop the per-entry xmlns:d (the DDK adds its own) in dictionary source XML (unclosed <font>, stray tags...) so the
 current Dictionary Development Kit accepts them. Valid entries are written unchanged.
 Usage: python fix_xml.py in.xml out.xml      (needs lxml)
 """
@@ -30,7 +30,7 @@ with open(dst, "wb") as o:
                 bad += 1; last = m.end(); continue
             e = etree.tostring(root, encoding="utf-8")
             fixed += 1
-        o.write(e)
+        o.write(e.replace(b"<d:entry " + NS + b" ", b"<d:entry ", 1))
         last = m.end()
     o.write(data[last:])
 print(f"repaired {fixed} entries, dropped {bad} -> {dst}")
