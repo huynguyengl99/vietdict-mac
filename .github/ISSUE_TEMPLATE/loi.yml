@@ -1,0 +1,24 @@
+name: Lỗi cài đặt / tra cứu
+description: VietDict không cài được hoặc tra cứu không đúng
+title: "[Lỗi] "
+labels: ["lỗi"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra?
+      description: Bạn đã làm gì, mong đợi gì, và thực tế ra sao. Đính kèm ảnh chụp màn hình nếu được.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: Phiên bản macOS và loại máy
+      placeholder: "macOS 15.2, MacBook Air M2"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản VietDict
+      placeholder: "6.1"

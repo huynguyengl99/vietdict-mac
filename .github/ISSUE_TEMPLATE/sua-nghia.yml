@@ -1,0 +1,28 @@
+name: Sửa nghĩa
+description: Báo nghĩa sai, thiếu hoặc chưa tự nhiên
+title: "[Sửa nghĩa] "
+labels: ["sửa nghĩa"]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: Từ
+    validations:
+      required: true
+  - type: dropdown
+    id: dict
+    attributes:
+      label: Từ điển
+      options: [VietDict Anh-Việt, VietDict Việt-Anh, VietDict Bổ sung]
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Nghĩa hiện tại có vấn đề gì?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Nghĩa đề xuất

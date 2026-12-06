@@ -1,0 +1,29 @@
+name: Thêm từ mới
+description: Đề xuất một từ VietDict chưa có
+title: "[Thêm từ] "
+labels: ["thêm từ"]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: Từ cần thêm
+      placeholder: "ví dụ: doomscrolling"
+    validations:
+      required: true
+  - type: dropdown
+    id: dict
+    attributes:
+      label: Từ điển
+      options: [Anh-Việt, Việt-Anh]
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: Nghĩa đề xuất (nếu biết)
+      description: Ghi từ loại và các nghĩa; thêm ví dụ nếu có.
+  - type: input
+    id: source
+    attributes:
+      label: Bạn gặp từ này ở đâu?
+      placeholder: "bài báo, sách, mạng xã hội…"
