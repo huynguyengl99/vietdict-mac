@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en_GB</string>
+	<key>CFBundleIdentifier</key><string>vn.vietdict.bo-sung</string>
+	<key>CFBundleName</key><string>VietDict Bổ sung</string>
+	<key>CFBundleDisplayName</key><string>VietDict Bổ sung</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>DCSDictionaryCopyright</key><string>Wiktionary tiếng Việt &amp; Wiktionary tiếng Anh (kaikki.org / wiktextract), CC BY-SA 4.0</string>
+	<key>DCSDictionaryManufacturerName</key><string>Wiktionary contributors</string>
+	<key>DCSDictionaryFrontMatterReferenceID</key><string>front_back_matter</string>
+	<key>DCSDictionaryUseSystemAppearance</key><true/>
+	<key>DCSDictionaryLanguages</key>
+	<array><dict>
+		<key>DCSDictionaryIndexLanguage</key><string>en</string>
+		<key>DCSDictionaryDescriptionLanguage</key><string>vi</string>
+	</dict></array>
+</dict>
+</plist>

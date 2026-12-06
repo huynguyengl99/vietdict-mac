@@ -1,0 +1,10 @@
+@charset "UTF-8";
+@namespace d url(http://www.apple.com/DTDs/DictionaryService-1.0.rng);
+d|entry { font-size: 14px; line-height: 1.5; }
+h1 { font-size: 160%; margin: 0 0 2px; }
+.ipa { color: -apple-system-secondary-label; font-family: "Lucida Grande", sans-serif; }
+.pos { font-weight: 600; font-style: italic; margin-top: 10px; color: #1d66da; }
+html.apple_display-separateview .pos { color: #4a90ff; }
+ol { margin: 4px 0 0; padding-left: 22px; }
+.sense { color: -apple-system-secondary-label; font-style: italic; }
+.src { color: -apple-system-tertiary-label; font-size: 85%; margin-top: 8px; }

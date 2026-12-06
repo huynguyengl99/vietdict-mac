@@ -1,0 +1,104 @@
+"""Build source XML for "VietDict Bổ sung": English words missing from VIETTIEN, taken from
+  1. Vietnamese Wiktionary (English entries defined in Vietnamese)   - kaikki.org/viwiktionary
+  2. English Wiktionary (Vietnamese translations of English words)   - kaikki.org/dictionary/English
+Both are CC BY-SA 4.0 (attribution in the front matter).
+
+  3. data/vietdict_extra.tsv: modern terms written for VietDict with AI assistance
+
+Usage: python build_supplement.py viwikt.jsonl.gz en_with_vi.jsonl viettien_keys.txt.gz out.xml [extra.tsv]
+"""
+import gzip, html, json, re, sys
+from collections import defaultdict, OrderedDict
+from xml.sax.saxutils import quoteattr, escape
+
+viwikt, enwikt, heads, out = sys.argv[1:5]
+extra = sys.argv[5] if len(sys.argv) > 5 else None
+import gzip as _gz
+existing = {l.rstrip("\n").lower() for l in (_gz.open(heads, "rt", encoding="utf-8") if heads.endswith(".gz") else open(heads, encoding="utf-8"))}
+
+POS_VI = {"noun": "danh từ", "verb": "động từ", "adj": "tính từ", "adjective": "tính từ", "adv": "phó từ",
+          "adverb": "phó từ", "name": "danh từ riêng", "proper noun": "danh từ riêng", "phrase": "cụm từ",
+          "prep": "giới từ", "conj": "liên từ", "intj": "thán từ", "pron": "đại từ", "abbrev": "viết tắt",
+          "abbreviation": "viết tắt", "prefix": "tiền tố", "suffix": "hậu tố", "num": "số từ",
+          "det": "hạn định từ", "particle": "tiểu từ", "contraction": "dạng rút gọn", "symbol": "ký hiệu"}
+FORM_ONLY = re.compile(r"(số nhiều của|quá khứ|phân từ|ngôi thứ ba|dạng .* của|form of|plural of)", re.I)
+BAD_FORM = re.compile(r"[^A-Za-z' .\-]")
+
+D = defaultdict(OrderedDict)
+def slot(word, pos):
+    return D[word].setdefault(pos or "", {"ipa": [], "vi": [], "tr": [], "forms": set(), "vd": []})
+
+for line in gzip.open(viwikt, "rt", encoding="utf-8"):
+    e = json.loads(line)
+    if e.get("lang_code") != "en": continue
+    w = e.get("word", "").strip()
+    if not w or w.lower() in existing: continue
+    defs = [g for s in e.get("senses", []) for g in (s.get("glosses") or [])[:1] if g.strip()]
+    defs = [d for d in defs if not FORM_ONLY.search(d)]
+    if not defs: continue
+    s = slot(w, e.get("pos"))
+    s["vi"] += [d for d in defs if d not in s["vi"]]
+    s["ipa"] += [x["ipa"] for x in e.get("sounds", []) if x.get("ipa") and x["ipa"] not in s["ipa"]]
+    s["forms"] |= {f["form"] for f in e.get("forms", []) if f.get("form") and not BAD_FORM.search(f["form"])}
+
+for line in open(enwikt, encoding="utf-8"):
+    e = json.loads(line)
+    w = e["word"].strip()
+    if not w or w.lower() in existing: continue
+    groups = OrderedDict()
+    for t in e["tr"]:
+        if t.get("w"): groups.setdefault(t.get("sense") or "", []).append(t["w"])
+    if not groups: continue
+    s = slot(w, e.get("pos"))
+    for sense, ws in groups.items():
+        ws = list(OrderedDict.fromkeys(ws))
+        if (sense, ws) not in s["tr"]: s["tr"].append((sense, ws))
+    s["ipa"] += [x for x in e.get("sounds", []) if x not in s["ipa"]]
+    s["forms"] |= {f for f in e.get("forms", []) if f and not BAD_FORM.search(f)}
+
+POS_EN = {v: k for k, v in POS_VI.items() if k in ("noun", "verb", "adj", "adv", "phrase")}
+POS_EN.update({"cụm từ": "phrase", "viết tắt": "abbrev"})
+if extra:
+    import csv
+    for row in csv.DictReader(open(extra, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
+        w = row["word"].strip()
+        s = slot(w, POS_EN.get(row["pos"], row["pos"]))
+        s["vd"] += [d for d in row["definitions"].split("|") if d]
+        s["forms"] |= {a for a in row["alternates"].split("|") if a}
+
+def entry_xml(i, word, poses):
+    keys = {word}
+    body = [f"<h1>{escape(word)}</h1>"]
+    ipas = [p for s in poses.values() for p in s["ipa"]]
+    if ipas: body.append(f'<span class="ipa">{escape(" ".join(dict.fromkeys(ipas[:2])))}</span>')
+    for pos, s in poses.items():
+        keys |= s["forms"]
+        body.append(f'<div class="pos">{escape(POS_VI.get(pos, pos))}</div><ol>')
+        for d in s["vi"][:12]:
+            body.append(f"<li>{escape(d)}</li>")
+        for d in s["vd"]:
+            body.append(f'<li class="vd">{escape(d)}</li>')
+        for sense, ws in s["tr"][:12]:
+            label = f'<span class="sense">({escape(sense)})</span> ' if sense else ""
+            body.append(f"<li>{label}{escape(', '.join(ws))}</li>")
+        body.append("</ol>")
+    if any(s["vd"] for s in poses.values()):
+        body.append('<p class="src">Nghĩa biên soạn cho VietDict, có hỗ trợ của AI.</p>')
+    idx = "\n".join(f"<d:index d:value={quoteattr(k)} d:title={quoteattr(word)}/>" for k in sorted(keys))
+    return (f'<d:entry id="s{i}" d:title={quoteattr(word)}>\n{idx}\n' + "\n".join(body) + "\n</d:entry>\n")
+
+front = """<d:entry id="front_back_matter" d:title="VietDict Bổ sung">
+<h1>VietDict Bổ sung</h1>
+<p>Từ tiếng Anh bổ sung (từ mới, thuật ngữ hiện đại) không có trong VIETTIEN Anh-Việt.</p>
+<p>Nguồn: Wiktionary tiếng Việt và Wiktionary tiếng Anh (qua kaikki.org / wiktextract),
+giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</d:entry>
+"""
+n = 0
+with open(out, "w", encoding="utf-8") as o:
+    o.write('<?xml version="1.0" encoding="UTF-8"?>\n<d:dictionary xmlns="http://www.w3.org/1999/xhtml" '
+            'xmlns:d="http://www.apple.com/DTDs/DictionaryService-1.0.rng">\n' + front)
+    for word in sorted(D, key=str.lower):
+        o.write(entry_xml(n, word, D[word])); n += 1
+    o.write("</d:dictionary>\n")
+print(f"{n} supplementary entries -> {out}")
