@@ -1,10 +1,87 @@
 @charset "UTF-8";
 @namespace d url(http://www.apple.com/DTDs/DictionaryService-1.0.rng);
-d|entry { font-size: 14px; line-height: 1.5; }
-h1 { font-size: 160%; margin: 0 0 2px; }
-.ipa { color: -apple-system-secondary-label; font-family: "Lucida Grande", sans-serif; }
-.pos { font-weight: 600; font-style: italic; margin-top: 10px; color: #1d66da; }
-html.apple_display-separateview .pos { color: #4a90ff; }
-ol { margin: 4px 0 0; padding-left: 22px; }
-.sense { color: -apple-system-secondary-label; font-style: italic; }
-.src { color: -apple-system-tertiary-label; font-size: 85%; margin-top: 8px; }
+
+:root {
+  --accent: #a3392b;
+  --ink: -apple-system-label;
+  --muted: -apple-system-secondary-label;
+  --faint: -apple-system-tertiary-label;
+  --rule: -apple-system-separator;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #f0907f; }
+}
+html.apple_display-darkmode { --accent: #f0907f; }
+
+d|entry {
+  display: block;
+  font: 15px/1.55 -apple-system, "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  max-width: 40em;
+}
+
+h1.hw {
+  font-family: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+
+.prons { color: var(--muted); margin-bottom: 4px; }
+.pr { display: inline-block; margin-right: 18px; white-space: nowrap; }
+.rg {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 2px 4px 1px;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+
+.pos {
+  font-family: "New York", ui-serif, Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--accent);
+  margin: 14px 0 4px;
+}
+
+ol.senses { list-style: none; counter-reset: sense; margin: 0; padding: 0; }
+ol.senses > li {
+  counter-increment: sense;
+  position: relative;
+  padding-left: 1.6em;
+  margin: 3px 0;
+}
+ol.senses > li::before {
+  content: counter(sense);
+  position: absolute;
+  left: 0;
+  width: 1.1em;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+ol.senses > li:only-child { padding-left: 0; }
+ol.senses > li:only-child::before { content: none; }
+
+.ctx { color: var(--faint); font-style: italic; font-size: 92%; }
+
+.src {
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+html.apple_client-panel d|entry { font-size: 13px; }
+html.apple_client-panel h1.hw { font-size: 20px; }
+html.apple_client-panel .pos { font-size: 14px; margin-top: 10px; }

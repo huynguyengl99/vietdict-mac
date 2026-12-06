@@ -16,7 +16,7 @@ for line in sys.stdin:
         tr += [t for t in s.get("translations", []) if t.get("code") == "vi" or t.get("lang") == "Vietnamese"]
     if not tr: continue
     k += 1
-    out.write(json.dumps({"word": e["word"], "pos": e.get("pos"), "sounds": [x.get("ipa") for x in e.get("sounds", []) if x.get("ipa")][:2],
+    out.write(json.dumps({"word": e["word"], "pos": e.get("pos"), "sounds": [{"ipa": x["ipa"], "tags": x.get("tags", []), "raw_tags": x.get("raw_tags", [])} for x in e.get("sounds", []) if x.get("ipa")][:8],
         "forms": [f.get("form") for f in e.get("forms", []) if f.get("form")][:12],
         "gloss": [ (s.get("glosses") or [""])[0] for s in e.get("senses", [])][:6],
         "tr": [{"w": t.get("word"), "sense": t.get("sense"), "roman": t.get("roman")} for t in tr]}, ensure_ascii=False) + "\n")
