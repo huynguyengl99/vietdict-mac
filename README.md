@@ -68,6 +68,8 @@ Repo không kèm theo vì đây là phần mềm của Apple.
 ./build.sh         # đóng gói dist/VietDict.dmg
 ```
 
+Cài thử rồi chạy `swift scripts/check_installed.swift` để chắc chắn từ điển tra được và hiển thị đúng.
+
 | Đường dẫn | Nội dung |
 |---|---|
 | `data/vietdict_extra.tsv` | từ do VietDict tự biên soạn, chỗ đóng góp chính |
