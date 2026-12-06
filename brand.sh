@@ -2,7 +2,7 @@
 # Apply VietDict names/IDs to rebuilt/*.dictionary -> dist_bundles/
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-6.1}"
+VERSION="${VERSION:-1.0}"
 rm -rf dist_bundles && mkdir -p dist_bundles
 
 brand() {

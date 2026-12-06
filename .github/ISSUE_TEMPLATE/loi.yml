@@ -21,4 +21,4 @@ body:
     id: version
     attributes:
       label: Phiên bản VietDict
-      placeholder: "6.1"
+      placeholder: "1.0"
