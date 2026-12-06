@@ -1,0 +1,372 @@
+@charset "UTF-8";
+@namespace d url(http://www.apple.com/DTDs/DictionaryService-1.0.rng);
+
+d|entry {
+}
+ul {
+	list-style: circle;
+	margin-left: 0;
+	padding-left: 0em;
+	list-style-image: url(images/9.png);
+	}
+
+li {
+	list-style-image: url(72.png);
+	font-style: italic;
+	margin-left: 46px;
+	color: #5c0700;
+	/*font-family: Palatino;
+	font-style: italic; */
+	}
+
+p.ap {
+white-space: pre-wrap;
+display: inline;
+color: green;
+font-style: bold;
+margin-top: 0em;	
+}
+
+li:hover
+{
+background-color:#F5F5F5;
+}
+
+h1	{
+	font-size: 150%;
+    font-family: "Baskerville";
+    color: #206b00;
+    background:url('v-a.png');
+     background-size:auto 30px;
+    background-repeat:no-repeat;
+    background-position:right;
+    margin-top: 0em;
+	margin-bottom: 0em;
+	-webkit-transition: .5s all;   
+    -webkit-transition-delay: 5s; 
+    -moz-transition: .5s all;   
+    -moz-transition-delay: 5s; 
+    -ms-transition: .5s all;   
+    -ms-transition-delay: 5s; 
+    -o-transition: .5s all;   
+    -o-transition-delay: 5s; 
+    transition: .5s all;   
+    transition-delay: 5s; 
+	/*display: none;*/
+}
+
+h1:hover {
+    -webkit-transition-delay: 0s;
+    -moz-transition-delay: 0s;
+    -ms-transition-delay: 0s;
+    -o-transition-delay: 0s;
+    -transition-delay: 0s;
+    text-decoration: none;
+	background: url('vt.png') right no-repeat;
+	background-size:32px 32px;
+}
+
+h1:hover:before {
+
+	color: #C8C8C8 ;
+    
+    top: 4em;
+    font-size: 60%;
+    font-weight:normal;
+    font-style: italic;
+    content: "VIETTIEN Dictionary for Mac v6.0b1\A© 2010-2022 Nguyễn Việt Khoa\AViện Ngoại ngữ - ĐH Bách khoa Hà Nội\Avietkhoabk@hotmail.com\Ahttp://nguyenvietkhoa.edu.vn";
+    display: block;
+    white-space: pre-wrap;
+    right: 2.5em;
+    position: absolute;
+    z-index: 99;
+     
+}
+
+
+h1.clicked {
+    margin-left:50px;
+ }
+
+span.cn {
+	color:#9a244f;
+	font-weight:bold;
+
+}
+
+span.m {
+color: #9a244f;
+font-family: "Times New Roman";
+font-weight: bold;
+
+
+}
+
+span.m:hover {
+
+}
+
+h3	{
+	font-size: 100%;	
+}
+
+pre {
+    /* overflow: auto; */
+       	white-space: pre-wrap;
+   	font-size: 11pt;
+	font-family: Helvetica;
+    /*background:url('A-V.png');
+    background-repeat:no-repeat;
+    background-position:right top;*/
+    line-height:140%;
+    margin-top: 0em;
+	margin-bottom: 0.5em;
+}
+
+span.z2 {
+
+color:#b51a00;
+
+}
+
+span.z3 {
+
+color:#d95000;
+
+}
+
+span.z4 {
+
+color:#5c0700;
+
+}
+
+.c {
+    font-family: "Times New Roman";
+    display:block;
+    width:25px;
+    height:25px;
+    top: 2.0em;
+    line-height:25px;
+    border: 2px solid #f5f5f5;
+    border-radius: 50%;
+    color:#f5f5f5;
+    text-align:center;
+    text-decoration:none;
+    background: #4679BD; 
+    box-shadow: 0 0 3px #019fde;
+    font-size:18px;    
+    right: 0.75em;
+    position: absolute;
+    z-index: 99;
+}
+.c:hover {
+    background:#F2D6DD;
+    box-shadow: 0 0 3px #5D8F24;
+    
+}
+
+.c:hover:before {
+color: #008080;
+	font-size: 90%;
+	font-style: italic;
+    content: "Thông tin";
+    top: 0.5em;
+    right: 2.0em;
+    position: absolute;
+    z-index: 99;
+    white-space: nowrap;
+    
+}
+
+span.column {
+	display: block;
+	border: solid 2px #c0c0c0;
+	margin-left: 2em;
+	margin-right: 2em;
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+	padding: 0.5em;
+}
+
+div.y:before {
+    content: "/";
+}
+
+div.y:after {
+    content: "/";
+}
+
+div.y {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    font-family: "Baskerville";
+    font-size: 120%;
+    color: #333;
+}
+
+
+@media (prefers-dark-interface) {
+html {
+-apple-color-filter: apple-invert-lightness();
+}
+a {
+-apple-color-filter: none;
+color: -webkit-link;
+}
+img {
+filter: invert(0%);
+}
+}
+
+.wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  min-width: 300px;
+  min-height: 60px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+  color: #313133;
+  background: #4FD1C5;
+background: linear-gradient(90deg, rgba(129,230,217,1) 0%, rgba(79,209,197,1) 100%);
+  border: none;
+  border-radius: 1000px;
+  box-shadow: 12px 12px 24px rgba(79,209,197,.64);
+  transition: all 0.3s ease-in-out 0s;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  padding: 10px;
+  }
+
+button::before {
+content: '';
+  border-radius: 1000px;
+  min-width: calc(300px + 12px);
+  min-height: calc(60px + 12px);
+  border: 6px solid #00FFCB;
+  box-shadow: 0 0 60px rgba(0,255,203,.64);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: all .3s ease-in-out 0s;
+}
+
+.button:hover, .button:focus {
+  color: #313133;
+  transform: translateY(-6px);
+}
+
+button:hover::before, button:focus::before {
+  opacity: 1;
+}
+
+button::after {
+  content: '';
+  width: 30px; height: 30px;
+  border-radius: 100%;
+  border: 6px solid #00FFCB;
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ring 1.5s infinite;
+}
+
+button:hover::after, button:focus::after {
+  animation: none;
+  display: none;
+}
+
+@keyframes ring {
+  0% {
+    width: 30px;
+    height: 30px;
+    opacity: 1;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/*
+============================
+	Lookup -- Common part sửa to
+*/
+html.apple_client-panel {
+	background-color: transparent;
+	font-size: 14px;
+}
+html.apple_client-panel body {
+	
+	
+	margin-top: 0.0em;
+	margin-bottom: 0.0em;
+	margin-left: 0em;
+	margin-right: 0em;
+	
+	color: #111111;
+	text-shadow: 0px 1px 0px #EEEEEE;
+	line-height: 18px;
+	
+	overflow-x: hidden;
+	overflow-y: hidden;
+}
+html.apple_client-panel a,
+html.apple_client-panel a:link,
+html.apple_client-panel a:visited,
+html.apple_client-panel a:hover,
+html.apple_client-panel a:active
+{
+	color: #000000;
+	text-decoration: none;
+}
+html.apple_client-panel h1 {
+display: none;
+}
+
+html.apple_client-panel span.c {
+display: none;
+	}
+	
+
+ 
+
+html.apple_client-panel li {
+	
+	font: -apple-system-body;
+	font-family: -apple-system;
+	font-size:90%;
+	font-style: italic;
+	/*color: #808000;*/
+	/*color: #95D294;*/
+	}
+html.apple_client-panel div.lineart {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+ html.apple_client-panel body {
+  	color: #fff;
+}
+html.apple_client-panel li {
+	
+	color: #95D294;
+	/* -apple-color-filter: apple-invert-lightness(); */
+	
+	}
+
+}
