@@ -1,0 +1,80 @@
+
+vietdict-guard {}
+
+/* VietDict overrides */
+h1, h1:hover {
+  background: none !important;
+  font-family: "New York", ui-serif, "Iowan Old Style", Georgia, serif !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
+  color: #1f2328 !important;
+  letter-spacing: -0.01em;
+  margin: 0 0 2px !important;
+}
+h1:hover:before { content: none !important; display: none !important; }
+.c, .t { display: none !important; }
+li:hover { background-color: transparent; }
+
+.au { display: block; margin: 6px 0 10px; white-space: nowrap; -webkit-user-select: none; user-select: none; }
+.pb {
+  display: inline-block;
+  font: 600 11.5px/1 -apple-system, "Helvetica Neue", sans-serif;
+  font-style: normal;
+  color: #2d3748 !important;
+  background: #f4f5f7;
+  border: 1px solid #d5d9e0;
+  border-radius: 999px;
+  padding: 4px 10px 4px 8px;
+  margin-right: 6px;
+  cursor: pointer;
+  text-decoration: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pb::before { content: "▶"; font-size: 8px; color: #a3392b; margin-right: 5px; vertical-align: 1px; }
+.pb:hover { background: #e9ecf0; }
+.pb.tts { background: transparent; border-style: dashed; }
+.pb audio { display: none; }
+
+span.lt {
+  font-family: "New York", ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: normal;
+  font-size: 105%;
+  color: #a3392b;
+}
+ul > img:not(.it), pre > img:not(.it) { display: none; }
+p.ap { display: none; }
+
+span.fi, span.bk {
+  display: block;
+  white-space: normal;
+  font: 600 11.5px -apple-system, "Helvetica Neue", sans-serif;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+}
+
+details.dom { margin: 6px 0 2px; }
+details.dom > summary, .dom-h {
+  display: list-item;
+  white-space: normal;
+  cursor: pointer;
+  font: 600 13px -apple-system, "Helvetica Neue", sans-serif;
+  font-style: normal;
+  color: #374151;
+  padding: 2px 0;
+  outline: none;
+}
+.dom-h { display: block; cursor: default; margin-top: 6px; }
+details.dom > summary::-webkit-details-marker { color: #9ca3af; }
+.ico { margin: 0 6px 0 2px; }
+.dom-word { font-weight: 600; color: #1f2328; }
+
+html.apple_client-panel .au { display: none; }
+html.apple_client-panel h1 { font-size: 20px !important; }
+
+a.xl { color: inherit !important; text-decoration: none; border-bottom: 1px dotted #9ca3af; }
+a.xl:hover { color: #a3392b !important; border-bottom-color: #a3392b; }
