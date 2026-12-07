@@ -44,7 +44,7 @@ h1.hw {
   -webkit-user-select: none;
   user-select: none;
 }
-.pb::before { content: "▶"; font-size: 8px; color: var(--accent); margin-right: 5px; vertical-align: 1px; }
+.pb::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23a3392b' d='M2 6h2.6L8.5 3v10L4.6 10H2z'/><path fill='none' stroke='%23a3392b' stroke-width='1.5' stroke-linecap='round' d='M10.7 5.6a3.2 3.2 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6'/></svg>") no-repeat center / contain; }
 .pb:hover { background: rgba(127, 127, 127, 0.16); }
 .pb.tts { background: transparent; border-style: dashed; }
 .pb audio { display: none; }
@@ -92,4 +92,12 @@ html.apple_client-panel d|entry { font-size: 13px; }
 html.apple_client-panel h1.hw { font-size: 20px; }
 html.apple_client-panel .pos { font-size: 14px; margin-top: 10px; }
 html.apple_client-panel .pb { pointer-events: none; background: none; border-style: solid; padding: 2px 5px; font-size: 10px; }
-html.apple_client-panel .pb::before { content: none; }
+
+
+.pb.tts::before { opacity: 0.6; }
+.pos, .src { -webkit-user-select: none; user-select: none; }
+@media (prefers-color-scheme: dark) {
+  .pb::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23f0907f' d='M2 6h2.6L8.5 3v10L4.6 10H2z'/><path fill='none' stroke='%23f0907f' stroke-width='1.5' stroke-linecap='round' d='M10.7 5.6a3.2 3.2 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6'/></svg>") no-repeat center / contain; }
+}
+html.apple_display-darkmode .pb::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23f0907f' d='M2 6h2.6L8.5 3v10L4.6 10H2z'/><path fill='none' stroke='%23f0907f' stroke-width='1.5' stroke-linecap='round' d='M10.7 5.6a3.2 3.2 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6'/></svg>") no-repeat center / contain; }
+html.apple_client-panel .pb::before { content: none; display: none; }
