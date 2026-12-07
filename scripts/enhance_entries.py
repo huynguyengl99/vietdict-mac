@@ -1,6 +1,6 @@
 """Add pronunciation buttons, turn subject areas into labelled sections and drop duplicated term blocks.
 
-Usage: python enhance_entries.py en|vi in.xml out.xml [us_audio.tsv]
+Usage: python enhance_entries.py en|vi in.xml out.xml [us_audio.tsv] [en_ipa.tsv]
   en: Anh-Việt (UK recording or voice, US recording or voice)   vi: Việt-Anh (Vietnamese voice)
 """
 import csv
@@ -17,6 +17,10 @@ us_audio = {}
 if len(sys.argv) > 4:
     for row in csv.DictReader(open(sys.argv[4], encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
         us_audio[row["word"]] = row["file"]
+ipa_table = {}
+if len(sys.argv) > 5:
+    for row in csv.DictReader(open(sys.argv[5], encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
+        ipa_table[row["word"]] = (row["uk"], row["us"])
 
 DOMAINS = {
     "K.tế": ("💼", "Kinh tế"), "xây dựng": ("🏗️", "Xây dựng"), "dầu khí": ("🛢️", "Dầu khí"),
@@ -43,6 +47,37 @@ POS_FULL = {"ng.đt.": "ngoại động từ", "n.đt.": "nội động từ", "
 LT = re.compile(r'(<span class="lt">)(.*?)(</span>)', re.S)
 
 
+POS_EN = [
+    ("động tính từ quá khứ", "past participle"), ("ngoại động từ", "transitive verb"), ("nội động từ", "intransitive verb"), ("từ cảm thán", "interjection"),
+    ("danh từ", "noun"), ("động từ", "verb"), ("tính từ", "adjective"), ("phó từ", "adverb"), ("trạng từ", "adverb"),
+    ("giới từ", "preposition"), ("liên từ", "conjunction"), ("từ nối", "conjunction"), ("đại từ", "pronoun"),
+    ("thán từ", "interjection"), ("cảm thán", "interjection"), ("từ cảm", "interjection"), ("số từ", "numeral"),
+    ("mạo từ", "article"), ("thành ngữ", "idiom"), ("tục ngữ", "proverb"), ("viết tắt", "abbreviation"),
+    ("khẩu ngữ", "colloquial"), ("định ngữ", "attributive"), ("tiền tố", "prefix"), ("hậu tố", "suffix"),
+]
+LT_PLAIN = re.compile(r'<span class="lt">([^<]*)</span>')
+
+
+def english_pos(text):
+    core = re.sub(r"\(.*?\)", " ", text).strip() or text
+    rest, found = core.lower(), []
+    for vi, en in POS_EN:
+        if vi in rest:
+            rest = rest.replace(vi, " ")
+            if en not in found:
+                found.append(en)
+    if "số nhiều" in text and found == ["noun"]:
+        found = ["plural noun"]
+    return " / ".join(found)
+
+
+def add_english_pos(e):
+    def repl(m):
+        en = english_pos(m.group(1))
+        return f'<span class="lt">{m.group(1).strip()}<span class="en">{en}</span></span>' if en else m.group(0)
+    return LT_PLAIN.sub(repl, e)
+
+
 def expand_pos(e):
     return LT.sub(lambda m: m.group(1) + POS_ABBR.sub(lambda x: POS_FULL[x.group(1)], m.group(2)) + m.group(3), e)
 
@@ -54,6 +89,14 @@ def recording(src, label, tip):
 def voice(word, lang, label):
     js = "var u=new SpeechSynthesisUtterance(this.dataset.w);u.lang=this.lang;speechSynthesis.cancel();speechSynthesis.speak(u)"
     return f'<span class="pb tts" lang="{lang}" title="Giọng máy" data-w={quoteattr(word)} onclick="{js}">{label}</span>'
+
+
+IPA_M = re.compile(r'<span class="m">[^<]*?(/[^/<]+/)')
+
+
+def pron_row(button, label, ipa):
+    ipa_html = f'<span class="ipa">{html.escape(ipa)}</span>' if ipa else ""
+    return f'<span class="pr">{button}<span class="rg">{label}</span>{ipa_html}</span>'
 
 
 def section(icon, label, body):
@@ -92,22 +135,28 @@ def thn_section(m, wrap):
 
 def enhance_en(e, title):
     m = OLD_BUTTON.search(e)
-    uk = recording(m.group(1), "UK", "Bản ghi âm") if m else voice(title, "en-GB", "UK")
+    uk = recording(m.group(1), "", "Ghi âm") if m else voice(title, "en-GB", "")
     us_file = us_audio.get(title.lower())
-    us = recording(".us/" + us_file, "US", "Bản ghi âm") if us_file else voice(title, "en-US", "US")
-    group = f'<span class="au">{uk}{us}</span>'
+    us = recording(".us/" + us_file, "", "Ghi âm") if us_file else voice(title, "en-US", "")
+    uk_ipa, us_ipa = ipa_table.get(title.lower(), ("", ""))
+    if not uk_ipa:
+        old_ipa = IPA_M.search(e)
+        uk_ipa = old_ipa.group(1) if old_ipa else ""
+    group = f'<span class="au">{pron_row(uk, "UK", uk_ipa)}{pron_row(us, "US", us_ipa)}</span>'
+    e = re.sub(r'<span class="m">\s*' + re.escape(html.escape(title, quote=False)) + r'\s*/[^/<]+/\s*</span>\n?', "", e, count=1)
+    e = re.sub(r'(<ul>(?:<p class="ap">[^<]*</p>)?\s*)<span class="m">', r'\1<span class="m mv">', e, count=1)
     if m:
         e = e[:m.start()] + group + e[m.end():]
     elif '<span class="c">™</span>' in e:
         e = e.replace('<span class="c">™</span>', '<span class="c">™</span>' + group, 1)
     else:
         e = e.replace("</h1>", "</h1>" + group, 1)
-    e = expand_pos(dedupe_terms(e))
+    e = add_english_pos(expand_pos(dedupe_terms(e)))
     wrapped = THN.sub(lambda x: thn_section(x, True), e)
-    return wrapped if valid(wrapped) else THN.sub(lambda x: thn_section(x, False), e)
+    return bullets(wrapped if valid(wrapped) else THN.sub(lambda x: thn_section(x, False), e))
 
 
-MEANING_LINE = re.compile(r"^(\s+◦\s+)([^<\n]+)", re.M)
+MEANING_LINE = re.compile(r"((?:^|<ul>|</p>)[ \t]+◦\s+)([^<\n]+)", re.M)
 ENGLISH_TERM = re.compile(r"^[A-Za-z][A-Za-z' .\-]*[A-Za-z.]$")
 
 
@@ -124,8 +173,20 @@ def link_terms(m):
     return m.group(1) + ";".join(items)
 
 
+VA_POS = re.compile(r'<font color="#4f7a28"><b>\s*([^<]*?)\.?\s*</b></font>')
+BULLET = re.compile(r"(^|\n|</li>|</summary>|<ul>|</p>)([ \t]*)◦[ \t]*")
+
+
+def bullets(e):
+    def repl(m):
+        level = "bl bl2" if len(m.group(2)) >= 5 else "bl"
+        return f'{m.group(1)}<span class="{level}">•</span>'
+    return BULLET.sub(repl, e)
+
+
 def enhance_vi(e, title):
     e = MEANING_LINE.sub(link_terms, e)
+    e = add_english_pos(VA_POS.sub(lambda m: f'<span class="lt">{m.group(1)}</span>', e))
     group = f'<span class="au">{voice(title, "vi-VN", "Nghe")}</span>'
     if '<span class="c">™</span>' in e:
         e = e.replace('<span class="c">™</span>', '<span class="c">™</span>' + group, 1)
@@ -134,9 +195,9 @@ def enhance_vi(e, title):
     wrapped = VA_TECH.sub(lambda x: section("🛠️", "Kinh tế - Kỹ thuật",
                                             f'<span class="dom-word">{x.group(1)}</span>{x.group(2)}'), e)
     if valid(wrapped):
-        return wrapped
-    return VA_TECH.sub(lambda x: '<span class="dom-h"><span class="ico">🛠️</span>Kinh tế - Kỹ thuật</span>'
-                       f'<span class="dom-word">{x.group(1)}</span>{x.group(2)}', e)
+        return bullets(wrapped)
+    return bullets(VA_TECH.sub(lambda x: '<span class="dom-h"><span class="ico">🛠️</span>Kinh tế - Kỹ thuật</span>'
+                       f'<span class="dom-word">{x.group(1)}</span>{x.group(2)}', e))
 
 
 ENTRY = re.compile(r'<d:entry\b[^>]*d:title="([^"]*)"[^>]*>.*?</d:entry>', re.S)

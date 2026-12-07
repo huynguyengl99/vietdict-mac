@@ -2,7 +2,7 @@
 # Apply VietDict names/IDs to rebuilt/*.dictionary -> dist_bundles/
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-1.1.1}"
+VERSION="${VERSION:-1.2.0}"
 rm -rf dist_bundles && mkdir -p dist_bundles
 
 brand() {
@@ -27,4 +27,4 @@ VT="Dựa trên VIETTIEN Dictionary for Mac – tác giả Nguyễn Việt Khoa,
 brand anh_viet_8b_5dk VietDict_AnhViet vn.vietdict.anh-viet "VietDict Anh-Việt" "$VT" styles/main-overrides.css
 brand viet_anh_8b2    VietDict_VietAnh vn.vietdict.viet-anh "VietDict Việt-Anh" "$VT" styles/main-overrides.css
 brand anh_viet_bosung VietDict_BoSung  vn.vietdict.bo-sung  "VietDict Bổ sung" \
-  "Từ mới tiếng Anh không có trong VIETTIEN. Nguồn: Wiktionary tiếng Việt và tiếng Anh (kaikki.org / wiktextract), CC BY-SA 4.0."
+  "Từ tiếng Anh mới, chưa có trong VietDict Anh-Việt. Nguồn: Wiktionary tiếng Việt và tiếng Anh (kaikki.org / wiktextract), CC BY-SA 4.0."

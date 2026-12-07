@@ -1,4 +1,4 @@
-"""Build source XML for "VietDict Bổ sung": English words missing from VIETTIEN, taken from
+"""Build source XML for "VietDict Bổ sung": English words missing from VietDict Anh-Việt, taken from
   1. Vietnamese Wiktionary (English entries defined in Vietnamese)   - kaikki.org/viwiktionary
   2. English Wiktionary (Vietnamese translations of English words)   - kaikki.org/dictionary/English
 Both are CC BY-SA 4.0 (attribution in the front matter).
@@ -79,6 +79,11 @@ for line in open(enwikt, encoding="utf-8"):
     s["ipa"] += [x if isinstance(x, dict) else {"ipa": x} for x in e.get("sounds", [])]
     s["forms"] |= {f for f in e.get("forms", []) if f and not BAD_FORM.search(f) and plausible_form(w, f)}
 
+POS_EN_LABEL = {"noun": "noun", "verb": "verb", "adj": "adjective", "adv": "adverb", "name": "proper noun",
+                "phrase": "phrase", "prep": "preposition", "conj": "conjunction", "intj": "interjection",
+                "pron": "pronoun", "abbrev": "abbreviation", "prefix": "prefix", "suffix": "suffix",
+                "num": "numeral", "det": "determiner", "particle": "particle", "contraction": "contraction",
+                "symbol": "symbol", "adjective": "adjective", "adverb": "adverb", "abbreviation": "abbreviation"}
 POS_EN = {v: k for k, v in POS_VI.items() if k in ("noun", "verb", "adj", "adv", "phrase")}
 POS_EN.update({"cụm từ": "phrase", "viết tắt": "abbrev"})
 if extra:
@@ -131,16 +136,19 @@ def entry_xml(i, word, poses):
     us_file = us_audio.get(word.lower())
     if us_file:
         used_audio.add(us_file)
-    uk_btn = voice(word, "en-GB", "UK")
-    us_btn = recording(".us/" + us_file, "US", "Bản ghi âm") if us_file else voice(word, "en-US", "US")
+    uk_btn = voice(word, "en-GB", "")
+    us_btn = recording(".us/" + us_file, "", "Ghi âm") if us_file else voice(word, "en-US", "")
     uk_ipa = ipa.get("UK") or ipa.get("UK/US") or ipa.get("")
     us_ipa = ipa.get("US") or ipa.get("UK/US")
-    parts = [f'<span class="pr">{uk_btn}{f"<span class={chr(34)}ipa{chr(34)}>{escape(uk_ipa)}</span>" if uk_ipa else ""}</span>',
-             f'<span class="pr">{us_btn}{f"<span class={chr(34)}ipa{chr(34)}>{escape(us_ipa)}</span>" if us_ipa else ""}</span>']
+    row = lambda b, r, i: (f'<span class="pr">{b}<span class="rg">{r}</span>'
+                           + (f'<span class="ipa">{escape(i)}</span>' if i else "") + "</span>")
+    parts = [row(uk_btn, "UK", uk_ipa), row(us_btn, "US", us_ipa)]
     body.append(f'<div class="prons">{"".join(parts)}</div>')
     for pos, s in poses.items():
         keys |= s["forms"]
-        body.append(f'<div class="pos">{escape(POS_VI.get(pos, pos))}</div><ol class="senses">')
+        en = POS_EN_LABEL.get(pos, "")
+        en_html = f'<span class="en">{en}</span>' if en and POS_VI.get(pos, pos) != en else ""
+        body.append(f'<div class="pos">{escape(POS_VI.get(pos, pos))}{en_html}</div><ol class="senses">')
         for d in s["vi"][:12]:
             body.append(f"<li>{escape(d)}</li>")
         for d in s["vd"]:
@@ -160,7 +168,7 @@ def entry_xml(i, word, poses):
 
 front = """<d:entry id="front_back_matter" d:title="VietDict Bổ sung">
 <h1>VietDict Bổ sung</h1>
-<p>Từ tiếng Anh bổ sung (từ mới, thuật ngữ hiện đại) không có trong VIETTIEN Anh-Việt.</p>
+<p>Từ tiếng Anh bổ sung (từ mới, thuật ngữ hiện đại) chưa có trong VietDict Anh-Việt.</p>
 <p>Nguồn: Wiktionary tiếng Việt và Wiktionary tiếng Anh (qua kaikki.org / wiktextract),
 giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </d:entry>

@@ -2,16 +2,27 @@
 @namespace d url(http://www.apple.com/DTDs/DictionaryService-1.0.rng);
 
 :root {
+  --ink: #1f2328;
+  --muted: #8a8f98;
+  --faint: #a8adb5;
+  --rule: #e5e7eb;
   --accent: #a3392b;
-  --ink: -apple-system-label;
-  --muted: -apple-system-secondary-label;
-  --faint: -apple-system-tertiary-label;
-  --rule: -apple-system-separator;
+  --tint: #f6e8e5;
+  --tint-hover: #efd8d3;
+  --speaker: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23a3392b' d='M1.5 5.8h2.8L8.6 2.3v11.4L4.3 10.2H1.5z'/><path fill='none' stroke='%23a3392b' stroke-width='1.6' stroke-linecap='round' d='M10.8 5.5a3.4 3.4 0 0 1 0 5M12.9 3.4a6.3 6.3 0 0 1 0 9.2'/></svg>");
 }
 @media (prefers-color-scheme: dark) {
-  :root { --accent: #f0907f; }
+  :root {
+    --ink: #e8e6e3;
+    --muted: #9aa0a8;
+    --faint: #7d838c;
+    --rule: #3a3d42;
+    --accent: #f0907f;
+    --tint: #3d2724;
+    --tint-hover: #4a2f2b;
+    --speaker: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23f0907f' d='M1.5 5.8h2.8L8.6 2.3v11.4L4.3 10.2H1.5z'/><path fill='none' stroke='%23f0907f' stroke-width='1.6' stroke-linecap='round' d='M10.8 5.5a3.4 3.4 0 0 1 0 5M12.9 3.4a6.3 6.3 0 0 1 0 9.2'/></svg>");
+  }
 }
-html.apple_display-darkmode { --accent: #f0907f; }
 
 d|entry {
   display: block;
@@ -22,40 +33,43 @@ d|entry {
 
 h1.hw {
   font-family: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
-.prons { color: var(--muted); margin: 4px 0 2px; }
-.pr { display: inline-block; margin: 0 16px 4px 0; white-space: nowrap; }
+.prons { margin: 2px 0 8px; }
+.pr { display: block; line-height: 26px; white-space: nowrap; }
 .pb {
   display: inline-block;
-  font: 600 11.5px/1 -apple-system, "Helvetica Neue", sans-serif;
-  color: var(--ink) !important;
-  background: rgba(127, 127, 127, 0.08);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 4px 10px 4px 8px;
+  width: 26px; height: 26px;
+  margin: 0 4px 0 -4px;
+  border-radius: 50%;
+  vertical-align: middle;
   cursor: pointer;
-  text-decoration: none !important;
-  -webkit-user-select: none;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
+  background: transparent var(--speaker) no-repeat center / 15px;
 }
-.pb::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23a3392b' d='M2 6h2.6L8.5 3v10L4.6 10H2z'/><path fill='none' stroke='%23a3392b' stroke-width='1.5' stroke-linecap='round' d='M10.7 5.6a3.2 3.2 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6'/></svg>") no-repeat center / contain; }
-.pb:hover { background: rgba(127, 127, 127, 0.16); }
-.pb.tts { background: transparent; border-style: dashed; }
+.pb:hover { background-color: var(--tint); }
 .pb audio { display: none; }
-.ipa { margin-left: 6px; }
+.rg {
+  display: inline-block; width: 24px; vertical-align: middle;
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  -webkit-user-select: none; user-select: none;
+}
+.pr .ipa { vertical-align: middle; }
 
 .pos {
-  font-family: "New York", ui-serif, Georgia, serif;
-  font-style: italic;
-  font-size: 16px;
-  color: var(--accent);
+  display: table;
   margin: 14px 0 4px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 12.5px; font-weight: 600;
+  -webkit-user-select: none; user-select: none;
 }
 
 ol.senses { list-style: none; counter-reset: sense; margin: 0; padding: 0; }
@@ -74,11 +88,12 @@ ol.senses > li::before {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
+  -webkit-user-select: none; user-select: none;
 }
 ol.senses > li:only-child { padding-left: 0; }
 ol.senses > li:only-child::before { content: none; }
 
-.ctx { color: var(--faint); font-style: italic; font-size: 92%; }
+.ctx { color: var(--faint); font-size: 92%; }
 
 .src {
   font-size: 12px;
@@ -86,18 +101,11 @@ ol.senses > li:only-child::before { content: none; }
   margin-top: 16px;
   padding-top: 8px;
   border-top: 1px solid var(--rule);
+  -webkit-user-select: none; user-select: none;
 }
 
 html.apple_client-panel d|entry { font-size: 13px; }
 html.apple_client-panel h1.hw { font-size: 20px; }
-html.apple_client-panel .pos { font-size: 14px; margin-top: 10px; }
-html.apple_client-panel .pb { pointer-events: none; background: none; border-style: solid; padding: 2px 5px; font-size: 10px; }
-
-
-.pb.tts::before { opacity: 0.6; }
-.pos, .src { -webkit-user-select: none; user-select: none; }
-@media (prefers-color-scheme: dark) {
-  .pb::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23f0907f' d='M2 6h2.6L8.5 3v10L4.6 10H2z'/><path fill='none' stroke='%23f0907f' stroke-width='1.5' stroke-linecap='round' d='M10.7 5.6a3.2 3.2 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6'/></svg>") no-repeat center / contain; }
-}
-html.apple_display-darkmode .pb::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23f0907f' d='M2 6h2.6L8.5 3v10L4.6 10H2z'/><path fill='none' stroke='%23f0907f' stroke-width='1.5' stroke-linecap='round' d='M10.7 5.6a3.2 3.2 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6'/></svg>") no-repeat center / contain; }
-html.apple_client-panel .pb::before { content: none; display: none; }
+html.apple_client-panel .pos { margin-top: 10px; }
+html.apple_client-panel .pb { display: none; }
+.lt .en, .pos .en { margin-left: 6px; font-weight: 500; opacity: 0.65; }
