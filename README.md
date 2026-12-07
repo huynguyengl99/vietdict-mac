@@ -11,9 +11,15 @@ Chạy trên Mac chip Apple (M1 trở đi), macOS 11 Big Sur trở lên.
 
 | Từ điển | Số mục từ | |
 |---|---|---|
-| VietDict Anh-Việt | 423.787 | có ví dụ, thuật ngữ chuyên ngành, và phát âm giọng Anh cho hơn 31.000 từ |
-| VietDict Việt-Anh | 453.000 | |
-| VietDict Bổ sung | 8.151 | từ tiếng Anh mới như *podcast, wifi, smartphone, blockchain, chatbot, overthinking, work from home* |
+| VietDict Anh-Việt | 423.787 | có ví dụ, thuật ngữ của 20 ngành, ghi âm giọng Anh cho hơn 31.000 từ |
+| VietDict Việt-Anh | 453.000 | nghĩa tiếng Anh bấm vào là mở ngay mục từ đó |
+| VietDict Bổ sung | 8.140 | từ tiếng Anh mới như *podcast, wifi, smartphone, blockchain, chatbot, overthinking, work from home* |
+
+Mỗi từ tiếng Anh có hai nút nghe **UK** và **US**, từ tiếng Việt có nút **Nghe**. Nút viền liền là bản ghi âm thật,
+nút viền nét đứt dùng giọng đọc có sẵn trên Mac. Âm thanh chỉ phát trong app Từ điển; cửa sổ tra nhanh của macOS
+không cho phát tiếng.
+
+Thuật ngữ được gom theo ngành (💼 Kinh tế, 🏗️ Xây dựng, 💻 Toán - Tin học, 🩺 Y học…), bấm vào tên ngành để thu gọn.
 
 Mấy chỗ tra cứu mình đã sửa cho đỡ khó chịu:
 
@@ -76,7 +82,9 @@ Cài thử rồi chạy `swift scripts/check_installed.swift` để chắc chắ
 | `data/viettien_en_keys.txt.gz` | mọi từ khoá tiếng Anh đã có, dùng để tìm từ còn thiếu |
 | `src/*.dictionary` | từ điển gốc VIETTIEN (âm thanh trong `.s/`, hình trong `.i/` và `images/`) |
 | `supplement/` | Info.plist và CSS của VietDict Bổ sung |
-| `scripts/` | giải mã từ điển, thêm biến thể tra cứu, sửa lỗi dữ liệu, dựng VietDict Bổ sung |
+| `scripts/` | giải mã từ điển, thêm biến thể tra cứu, sửa lỗi dữ liệu, thêm nút phát âm và nhóm ngành, dựng VietDict Bổ sung |
+| `styles/` | CSS VietDict chèn thêm vào hai từ điển chính |
+| `data/us_audio.tsv` | danh sách bản ghi âm giọng Mỹ lấy từ Wikimedia Commons, kèm tác giả và giấy phép |
 | `installer/` | bộ cài, hướng dẫn và giao diện cửa sổ DMG |
 
 ## Ghi công

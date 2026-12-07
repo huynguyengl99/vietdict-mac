@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -x .venv/bin/dmgbuild ] || { python3 -m venv .venv && .venv/bin/pip -q install pyglossary lxml biplist dmgbuild; }
-VERSION="${VERSION:-1.0}"
+VERSION="${VERSION:-1.1}"
 [ -d dist_bundles ] || ./brand.sh
 rm -rf build/pkg && mkdir -p build/pkg/root build/pkg/dmg dist
 ditto dist_bundles build/pkg/root
