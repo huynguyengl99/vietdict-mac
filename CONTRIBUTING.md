@@ -39,7 +39,7 @@ Viết ngắn, tự nhiên, theo cách người Việt hay nói. Có thể thêm
 *(thân mật)*, *(tiếng lóng)*, *(Anh-Anh)*, *(nghĩa bóng)*.
 
 Hãy tự viết, đừng chép từ từ điển có bản quyền như Lạc Việt, Oxford, Cambridge hay Laban. Tên riêng, tên thương
-hiệu và từ VIETTIEN đã có thì không cần thêm; công cụ kiểm tra sẽ nhắc nếu từ đã có sẵn.
+hiệu và từ VietDict đã có thì không cần thêm; công cụ kiểm tra sẽ nhắc nếu từ đã có sẵn.
 
 ## Đóng góp code
 

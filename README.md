@@ -15,9 +15,9 @@ Chạy trên Mac chip Apple (M1 trở đi), macOS 11 Big Sur trở lên.
 | VietDict Việt-Anh | 453.000 | nghĩa tiếng Anh bấm vào là mở ngay mục từ đó |
 | VietDict Bổ sung | 8.140 | từ tiếng Anh mới như *podcast, wifi, smartphone, blockchain, chatbot, overthinking, work from home* |
 
-Mỗi từ tiếng Anh có hai nút nghe **UK** và **US**, từ tiếng Việt có nút **Nghe**. Nút viền liền là bản ghi âm thật,
-nút viền nét đứt dùng giọng đọc có sẵn trên Mac. Âm thanh chỉ phát trong app Từ điển; cửa sổ tra nhanh của macOS
-không cho phát tiếng.
+Mỗi từ tiếng Anh có hai dòng phát âm, giọng Anh (UK) và giọng Mỹ (US), mỗi dòng có nút loa và phiên âm IPA.
+Từ tiếng Việt có nút **Nghe**. Có bản ghi âm thì phát bản ghi âm, không thì dùng giọng đọc có sẵn trên Mac.
+Âm thanh chỉ phát trong app Từ điển; cửa sổ tra nhanh của macOS không cho phát tiếng.
 
 Thuật ngữ được gom theo ngành (💼 Kinh tế, 🏗️ Xây dựng, 💻 Toán - Tin học, 🩺 Y học…), bấm vào tên ngành để thu gọn.
 
@@ -48,10 +48,6 @@ từ điển, không có app hay chương trình chạy ngầm.
 2. Vào **Cài đặt hệ thống** → **Quyền riêng tư & Bảo mật**, kéo xuống dưới, bấm **Vẫn mở**.
 3. Mở lại bộ cài.
 
-### Đang dùng VIETTIEN cũ?
-
-Bỏ tích VIETTIEN trong Cài đặt của app Từ điển, không thì mỗi từ sẽ hiện hai lần.
-
 ## Góp sức
 
 Từ mới xuất hiện mỗi ngày, và chắc chắn vẫn còn nghĩa dịch chưa chuẩn. Bạn không cần biết code để giúp:
@@ -80,10 +76,11 @@ Cài thử rồi chạy `swift scripts/check_installed.swift` để chắc chắ
 |---|---|
 | `data/vietdict_extra.tsv` | từ do VietDict tự biên soạn, chỗ đóng góp chính |
 | `data/viettien_en_keys.txt.gz` | mọi từ khoá tiếng Anh đã có, dùng để tìm từ còn thiếu |
-| `src/*.dictionary` | từ điển gốc VIETTIEN (âm thanh trong `.s/`, hình trong `.i/` và `images/`) |
+| `src/*.dictionary` | từ điển gốc, xem [Ghi công](#ghi-công) (âm thanh trong `.s/`, hình trong `.i/` và `images/`) |
 | `supplement/` | Info.plist và CSS của VietDict Bổ sung |
 | `scripts/` | giải mã từ điển, thêm biến thể tra cứu, sửa lỗi dữ liệu, thêm nút phát âm và nhóm ngành, dựng VietDict Bổ sung |
 | `styles/` | CSS VietDict chèn thêm vào hai từ điển chính |
+| `data/en_ipa.tsv` | phiên âm IPA giọng Anh và Mỹ lấy từ Wiktionary |
 | `data/us_audio.tsv` | danh sách bản ghi âm giọng Mỹ lấy từ Wikimedia Commons, kèm tác giả và giấy phép |
 | `installer/` | bộ cài, hướng dẫn và giao diện cửa sổ DMG |
 
@@ -99,5 +96,5 @@ wiktextract), giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/b
 
 ## Giấy phép
 
-Code (script, bộ cài) theo giấy phép MIT. Dữ liệu hai từ điển chính giữ giấy phép GNU của VIETTIEN; VietDict Bổ sung
+Code (script, bộ cài) theo giấy phép MIT. Dữ liệu hai từ điển chính giữ giấy phép GNU gốc; VietDict Bổ sung
 và `data/vietdict_extra.tsv` theo CC BY-SA 4.0. Chi tiết trong [LICENSE](LICENSE) và [NOTICE](NOTICE).

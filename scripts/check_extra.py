@@ -35,7 +35,7 @@ for n, line in enumerate(lines[1:], start=2):
     if not defs or any(not d.strip() for d in defs.split("|")):
         errors.append(f"dòng {n} ({word}): thiếu nghĩa hoặc có nghĩa rỗng giữa các dấu |")
     if word.lower() in existing:
-        errors.append(f"dòng {n} ({word}): từ này đã có trong VIETTIEN")
+        errors.append(f"dòng {n} ({word}): từ này đã có trong VietDict Anh-Việt")
     for key in [word, *filter(None, alts.split("|"))]:
         k = key.strip().lower()
         if k in seen:

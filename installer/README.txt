@@ -17,7 +17,6 @@ NẾU macOS BÁO "không thể xác minh… không chứa phần mềm độc h�
 SAU KHI CÀI
   Mở ứng dụng Từ điển > Cài đặt (⌘,) và đánh dấu
   "VietDict Anh-Việt", "VietDict Việt-Anh", "VietDict Bổ sung".
-  Đang dùng từ điển VIETTIEN cũ? Bỏ đánh dấu chúng để không bị trùng kết quả.
 
 Tra từ ở bất kỳ đâu: chạm ba ngón hoặc nhấn mạnh (Force Click) lên một từ, hoặc nhấn ⌃⌘D.
 
