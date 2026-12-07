@@ -23,11 +23,17 @@ for h in OtherResources/.[!.]*; do
   dest="objects/$NAME.dictionary/Contents/$(basename "$h")"
   if [ "$(basename "$h")" = .s ] && [ -n "${AUDIO_LIST:-}" ]; then
     mkdir -p "$dest"
-    while IFS= read -r f; do [ -f "$h/$f" ] && cp "$h/$f" "$dest/"; done < "$AUDIO_LIST"
+    while IFS= read -r f; do [ -f "$h/$f" ] && cp "$h/$f" "$dest/" || true; done < "$AUDIO_LIST"
   else
     ditto "$h" "$dest"
   fi
 done
+US_DIR="${US_AUDIO_DIR:-$ROOT/cache/us_audio}"; DEST_US="objects/$NAME.dictionary/Contents/.us"
+if [ -s "$SRC.us-used.txt" ]; then
+  mkdir -p "$DEST_US"
+  while IFS= read -r f; do [ -f "$US_DIR/$f" ] && cp "$US_DIR/$f" "$DEST_US/" || true; done < "$SRC.us-used.txt"
+  cp "$ROOT/data/us_audio.tsv" "$DEST_US/CREDITS.tsv"
+fi
 rm -rf "$ROOT/$OUT/$NAME.dictionary" 2>/dev/null || true
 cd "$ROOT" && ditto "$WORK/objects/$NAME.dictionary" "$OUT/$NAME.dictionary"
 rm -rf "$WORK"

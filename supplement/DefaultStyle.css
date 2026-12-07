@@ -29,20 +29,26 @@ h1.hw {
   margin: 0 0 6px;
 }
 
-.prons { color: var(--muted); margin-bottom: 4px; }
-.pr { display: inline-block; margin-right: 18px; white-space: nowrap; }
-.rg {
+.prons { color: var(--muted); margin: 4px 0 2px; }
+.pr { display: inline-block; margin: 0 16px 4px 0; white-space: nowrap; }
+.pb {
   display: inline-block;
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--muted);
+  font: 600 11.5px/1 -apple-system, "Helvetica Neue", sans-serif;
+  color: var(--ink) !important;
+  background: rgba(127, 127, 127, 0.08);
   border: 1px solid var(--rule);
-  border-radius: 3px;
-  padding: 2px 4px 1px;
-  margin-right: 6px;
-  vertical-align: 2px;
+  border-radius: 999px;
+  padding: 4px 10px 4px 8px;
+  cursor: pointer;
+  text-decoration: none !important;
+  -webkit-user-select: none;
+  user-select: none;
 }
+.pb::before { content: "▶"; font-size: 8px; color: var(--accent); margin-right: 5px; vertical-align: 1px; }
+.pb:hover { background: rgba(127, 127, 127, 0.16); }
+.pb.tts { background: transparent; border-style: dashed; }
+.pb audio { display: none; }
+.ipa { margin-left: 6px; }
 
 .pos {
   font-family: "New York", ui-serif, Georgia, serif;
@@ -85,3 +91,5 @@ ol.senses > li:only-child::before { content: none; }
 html.apple_client-panel d|entry { font-size: 13px; }
 html.apple_client-panel h1.hw { font-size: 20px; }
 html.apple_client-panel .pos { font-size: 14px; margin-top: 10px; }
+html.apple_client-panel .pb { pointer-events: none; background: none; border-style: solid; padding: 2px 5px; font-size: 10px; }
+html.apple_client-panel .pb::before { content: none; }

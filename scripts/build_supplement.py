@@ -5,7 +5,7 @@ Both are CC BY-SA 4.0 (attribution in the front matter).
 
   3. data/vietdict_extra.tsv: modern terms written for VietDict with AI assistance
 
-Usage: python build_supplement.py viwikt.jsonl.gz en_with_vi.jsonl viettien_keys.txt.gz out.xml [extra.tsv]
+Usage: python build_supplement.py viwikt.jsonl.gz en_with_vi.jsonl viettien_keys.txt.gz out.xml [extra.tsv] [us_audio.tsv]
 """
 import gzip, html, json, re, sys
 from collections import defaultdict, OrderedDict
@@ -13,6 +13,12 @@ from xml.sax.saxutils import quoteattr, escape
 
 viwikt, enwikt, heads, out = sys.argv[1:5]
 extra = sys.argv[5] if len(sys.argv) > 5 else None
+us_audio = {}
+if len(sys.argv) > 6:
+    import csv as _csv
+    for row in _csv.DictReader(open(sys.argv[6], encoding="utf-8"), delimiter="\t", quoting=_csv.QUOTE_NONE):
+        us_audio[row["word"]] = row["file"]
+used_audio = set()
 import gzip as _gz
 existing = {l.rstrip("\n").lower() for l in (_gz.open(heads, "rt", encoding="utf-8") if heads.endswith(".gz") else open(heads, encoding="utf-8"))}
 
@@ -24,14 +30,23 @@ POS_VI = {"noun": "danh từ", "verb": "động từ", "adj": "tính từ", "adj
 FORM_ONLY = re.compile(r"(số nhiều của|quá khứ|phân từ|ngôi thứ ba|dạng .* của|form of|plural of)", re.I)
 BAD_FORM = re.compile(r"[^A-Za-z' .\-]")
 
+ATTESTED = re.compile(r"\s*\[(chứng thực|first attested|attested)[^\]]*\]", re.I)
+ENGLISH_ONLY = re.compile(r"^[\x00-\x7f]+$")
+
+
 def tidy(text):
-    text = text.strip().rstrip(".").strip()
+    text = ATTESTED.sub("", text).strip().rstrip(".").strip()
     return text[:1].lower() + text[1:] if text[:2] != text[:2].upper() else text
 
 def norm(text):
     return re.sub(r"[^\w ]", "", text.lower()).strip()
 
 D = defaultdict(OrderedDict)
+def plausible_form(word, form):
+    stem = word.lower().strip("-")[:3]
+    return bool(stem) and form.lower().startswith(stem) and form.lower() != word.lower()
+
+
 def slot(word, pos):
     return D[word].setdefault(pos or "", {"ipa": [], "vi": [], "tr": [], "forms": set(), "vd": []})
 
@@ -42,11 +57,12 @@ for line in gzip.open(viwikt, "rt", encoding="utf-8"):
     if not w or w.lower() in existing: continue
     defs = [g for s in e.get("senses", []) for g in (s.get("glosses") or [])[:1] if g.strip()]
     defs = [tidy(d) for d in defs if not FORM_ONLY.search(d)]
+    defs = [d for d in defs if d and not (ENGLISH_ONLY.match(d) and len(d.split()) >= 3)]
     if not defs: continue
     s = slot(w, e.get("pos"))
     s["vi"] += [d for d in defs if d not in s["vi"]]
     s["ipa"] += [x for x in e.get("sounds", []) if x.get("ipa")]
-    s["forms"] |= {f["form"] for f in e.get("forms", []) if f.get("form") and not BAD_FORM.search(f["form"])}
+    s["forms"] |= {f["form"] for f in e.get("forms", []) if f.get("form") and not BAD_FORM.search(f["form"]) and plausible_form(w, f["form"])}
 
 for line in open(enwikt, encoding="utf-8"):
     e = json.loads(line)
@@ -61,7 +77,7 @@ for line in open(enwikt, encoding="utf-8"):
         ws = list(OrderedDict.fromkeys(ws))
         if (sense, ws) not in s["tr"]: s["tr"].append((sense, ws))
     s["ipa"] += [x if isinstance(x, dict) else {"ipa": x} for x in e.get("sounds", [])]
-    s["forms"] |= {f for f in e.get("forms", []) if f and not BAD_FORM.search(f)}
+    s["forms"] |= {f for f in e.get("forms", []) if f and not BAD_FORM.search(f) and plausible_form(w, f)}
 
 POS_EN = {v: k for k, v in POS_VI.items() if k in ("noun", "verb", "adj", "adv", "phrase")}
 POS_EN.update({"cụm từ": "phrase", "viết tắt": "abbrev"})
@@ -99,15 +115,29 @@ def pronunciations(sounds):
         order = [picked[""]]
     return order
 
+def recording(src, label, tip):
+    return f'<span class="pb" title="{tip}" onclick="this.firstChild.play()"><audio src={quoteattr(src)}></audio>{label}</span>'
+
+
+def voice(text, lang, label):
+    js = "var u=new SpeechSynthesisUtterance(this.dataset.w);u.lang=this.lang;speechSynthesis.cancel();speechSynthesis.speak(u)"
+    return f'<span class="pb tts" lang="{lang}" title="Giọng máy" data-w={quoteattr(text)} onclick="{js}">{label}</span>'
+
+
 def entry_xml(i, word, poses):
     keys = {word}
     body = [f'<h1 class="hw">{escape(word)}</h1>']
-    prons = pronunciations([x for s in poses.values() for x in s["ipa"]])
-    if prons:
-        spans = "".join(
-            f'<span class="pr">{f"<span class={chr(34)}rg{chr(34)}>{escape(r)}</span>" if r else ""}{escape(ipa)}</span>'
-            for r, ipa in prons)
-        body.append(f'<div class="prons">{spans}</div>')
+    ipa = dict((r, i) for r, i in pronunciations([x for s in poses.values() for x in s["ipa"]]))
+    us_file = us_audio.get(word.lower())
+    if us_file:
+        used_audio.add(us_file)
+    uk_btn = voice(word, "en-GB", "UK")
+    us_btn = recording(".us/" + us_file, "US", "Bản ghi âm") if us_file else voice(word, "en-US", "US")
+    uk_ipa = ipa.get("UK") or ipa.get("UK/US") or ipa.get("")
+    us_ipa = ipa.get("US") or ipa.get("UK/US")
+    parts = [f'<span class="pr">{uk_btn}{f"<span class={chr(34)}ipa{chr(34)}>{escape(uk_ipa)}</span>" if uk_ipa else ""}</span>',
+             f'<span class="pr">{us_btn}{f"<span class={chr(34)}ipa{chr(34)}>{escape(us_ipa)}</span>" if us_ipa else ""}</span>']
+    body.append(f'<div class="prons">{"".join(parts)}</div>')
     for pos, s in poses.items():
         keys |= s["forms"]
         body.append(f'<div class="pos">{escape(POS_VI.get(pos, pos))}</div><ol class="senses">')
@@ -142,4 +172,5 @@ with open(out, "w", encoding="utf-8") as o:
     for word in sorted(D, key=str.lower):
         o.write(entry_xml(n, word, D[word])); n += 1
     o.write("</d:dictionary>\n")
+open(out + ".us-used.txt", "w", encoding="utf-8").write("".join(f + "\n" for f in sorted(used_audio)))
 print(f"{n} supplementary entries -> {out}")
