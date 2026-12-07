@@ -14,3 +14,9 @@ VietDict is made of separately licensed parts.
    Parts of VietDict Bổ sung come from Wiktionary (via kaikki.org /
    wiktextract), also under CC BY-SA 4.0.
 
+
+4. American-English pronunciation recordings in VietDict Anh-Việt and
+   VietDict Bổ sung (the .us folder) come from Wikimedia Commons. Each file
+   keeps its own free licence (mostly CC BY-SA); the author and licence of
+   every file are listed in data/us_audio.tsv and in .us/CREDITS.tsv inside
+   each dictionary.
