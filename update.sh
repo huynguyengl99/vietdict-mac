@@ -23,6 +23,7 @@ echo "- Fetching US recordings from Wikimedia Commons (most common ${US_AUDIO_LI
 { gunzip -c data/viettien_en_keys.txt.gz; grep -o 'd:title="[^"]*"' build_src/supplement.xml | cut -d'"' -f2; } > cache/en_headwords.txt
 python3 scripts/fetch_us_audio.py cache/en.jsonl cache/en_headwords.txt cache/us_audio data/us_audio.tsv \
   cache/en_freq.txt "${US_AUDIO_LIMIT:-6000}"
+python3 scripts/extract_ipa.py cache/en.jsonl cache/en_headwords.txt data/en_ipa.tsv
 rm -f cache/en.jsonl
 
 python3 scripts/build_supplement.py cache/viwikt.jsonl.gz cache/en_with_vi.jsonl \

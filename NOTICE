@@ -8,11 +8,11 @@ VietDict is made of separately licensed parts.
    Nguyễn Việt Khoa and remains under the GNU licence it was published with.
    See http://nguyenvietkhoa.edu.vn
 
-3. VietDict Bổ sung and data/vietdict_extra.tsv are licensed under the
+3. VietDict Bổ sung, data/vietdict_extra.tsv and data/en_ipa.tsv are licensed under the
    Creative Commons Attribution-ShareAlike 4.0 International licence
    (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
-   Parts of VietDict Bổ sung come from Wiktionary (via kaikki.org /
-   wiktextract), also under CC BY-SA 4.0.
+   Parts of VietDict Bổ sung and the UK/US IPA in data/en_ipa.tsv come from
+   Wiktionary (via kaikki.org / wiktextract), also under CC BY-SA 4.0.
 
 
 4. American-English pronunciation recordings in VietDict Anh-Việt and
